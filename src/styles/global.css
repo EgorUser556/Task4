@@ -32,5 +32,19 @@
 
 body {
   margin: 0;
+  background: var(--color-bg);
   font-family: system-ui, sans-serif;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--size-20);
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--size-40);
+  }
 }

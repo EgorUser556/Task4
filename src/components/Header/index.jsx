@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import styles from './styled.module.css';
 import { NAV_LINKS } from './config';
+import cartIcon from '../../assets/icons/shopping_bag.svg';
 
 export default function Header() {
   return (
@@ -25,18 +26,7 @@ export default function Header() {
         </nav>
         <div className={styles.actions}>
           <Link to="/cart" className={styles.cart} aria-label="Cart">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M6 7h12l1 13H5L6 7Z" />
-              <path d="M9 7a3 3 0 0 1 6 0" />
-            </svg>
+            <img src={cartIcon} width="20" height="20" alt="" />
             <span className={styles.cartDot} aria-hidden="true" />
           </Link>
           <button type="button" className={styles.user} aria-label="User menu">
