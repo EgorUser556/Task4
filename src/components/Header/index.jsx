@@ -2,28 +2,55 @@ import { Link, NavLink } from 'react-router-dom';
 import styles from './styled.module.css';
 import { NAV_LINKS } from './config';
 import cartIcon from '../../assets/icons/shopping_bag.svg';
+import burgerIcon from '../../assets/icons/burger_menu.svg';
+import crossIcon from '../../assets/icons/cross.svg';
+import useBurgerMenu from './useBurgerMenu';
 
 export default function Header() {
+  const { isOpen, toggle, close, menuRef } = useBurgerMenu();
+
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <nav aria-label="Main navigation">
-          <ul className={styles.list}>
-            {NAV_LINKS.map(({ to, label }) => (
-              <li key={to}>
-                <NavLink
-                  to={to}
-                  end={to === '/'}
-                  className={({ isActive }) =>
-                    `${styles.link} ${isActive ? styles.linkActive : ''}`
-                  }
-                >
-                  {label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div ref={menuRef}>
+          <button
+            type="button"
+            className={styles.burger}
+            onClick={toggle}
+            aria-expanded={isOpen}
+            aria-controls="main-nav"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          >
+            <img
+              src={isOpen ? crossIcon : burgerIcon}
+              width="24"
+              height="24"
+              alt=""
+            />
+          </button>
+          <nav
+            id="main-nav"
+            aria-label="Main navigation"
+            className={`${styles.nav} ${isOpen ? styles.navOpen : ''}`}
+          >
+            <ul className={styles.list}>
+              {NAV_LINKS.map(({ to, label }) => (
+                <li key={to}>
+                  <NavLink
+                    to={to}
+                    end={to === '/'}
+                    onClick={close}
+                    className={({ isActive }) =>
+                      `${styles.link} ${isActive ? styles.linkActive : ''}`
+                    }
+                  >
+                    {label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
         <div className={styles.actions}>
           <Link to="/cart" className={styles.cart} aria-label="Cart">
             <img src={cartIcon} width="20" height="20" alt="" />
