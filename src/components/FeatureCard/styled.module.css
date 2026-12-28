@@ -1,0 +1,33 @@
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--size-16);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 32 / 22;
+  object-fit: cover;
+}
+
+.text {
+  position: absolute;
+  right: var(--size-8);
+  bottom: var(--size-8);
+  left: var(--size-8);
+  margin: 0;
+  padding: var(--size-4) var(--size-8);
+  border-radius: var(--size-4);
+  border: 2px solid var(--color-border-light);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.4;
+}

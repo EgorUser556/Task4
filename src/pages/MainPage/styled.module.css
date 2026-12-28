@@ -9,7 +9,8 @@
 
 .title {
   max-width: 900px;
-  margin-top: 100px;
+  margin-top: 80px;
+  margin-bottom: 0;
   font-family: var(--font-heading), serif;
   font-size: clamp(32px, 5vw, 48px);
   font-style: normal;
@@ -22,10 +23,11 @@
   padding: var(--size-8) var(--size-16);
   border: 2px solid var(--color-border);
   border-radius: var(--size-8);
+  margin-bottom: var(--size-40);
   background: var(--color-primary);
   color: var(--color-surface);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: var(--size-12);
   font-weight: 700;
   font-style: normal;
   cursor: pointer;
@@ -40,4 +42,13 @@
 .button:focus-visible {
   outline: 2px solid var(--color-primary-dark);
   outline-offset: 2px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--size-20);
+  margin: 0 auto;
+  padding-bottom: var(--size-40);
+  list-style: none;
 }
