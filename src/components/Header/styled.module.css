@@ -23,7 +23,7 @@
   display: inline-block;
   padding: var(--size-4) 0;
   color: var(--color-text-muted);
-  border-bottom: 2px solid transparent;
+  border-bottom: 4px solid transparent;
   text-decoration: none;
 }
 
