@@ -2,8 +2,10 @@ import { useState } from 'react';
 import SearchBar from '../../components/SearchBar';
 import SortSelect from '../../components/SortSelect';
 import FilterDropdown from '../../components/FilterDropdown';
+import LocationCard from '../../components/LocationCard';
 import { FILTER_OPTIONS } from '../../components/FilterDropdown/config';
 import { SORT_OPTIONS } from '../../components/SortSelect/config';
+import { LOCATIONS } from '../../components/LocationCard/config';
 import styles from './styled.module.css';
 
 export default function LocationPage() {
@@ -12,7 +14,11 @@ export default function LocationPage() {
   const [filters, setFilters] = useState([]);
 
   const handleSearch = () => {
-      alert("Search results for location page");
+    alert('Search results for location page');
+  };
+
+  const handleShop = () => {
+    alert('redirect to location details');
   };
 
   return (
@@ -24,13 +30,34 @@ export default function LocationPage() {
         onSubmit={handleSearch}
         placeholder="Search by city, country, village places"
       />
-      <div className={styles.toolbar}>
-        <SortSelect options={SORT_OPTIONS} value={sort} onChange={setSort} />
-        <FilterDropdown
-          options={FILTER_OPTIONS}
-          selected={filters}
-          onChange={setFilters}
-        />
+      <div className={styles.content}>
+        <div className={styles.column}>
+          <div className={styles.toolbar}>
+            <SortSelect
+              options={SORT_OPTIONS}
+              value={sort}
+              onChange={setSort}
+            />
+            <FilterDropdown
+              options={FILTER_OPTIONS}
+              selected={filters}
+              onChange={setFilters}
+            />
+          </div>
+          <ul className={styles.list}>
+            {LOCATIONS.map(({ id, title, country, image }) => (
+              <li key={id}>
+                <LocationCard
+                  image={image}
+                  title={title}
+                  country={country}
+                  onShop={handleShop}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className={styles.map} aria-hidden="true" />
       </div>
     </section>
   );
