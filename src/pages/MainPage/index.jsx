@@ -1,10 +1,13 @@
+import { useNavigate } from 'react-router-dom';
 import FeatureCard from '../../components/FeatureCard';
 import { FEATURE_CARDS } from '../../components/FeatureCard/config';
 import styles from './styled.module.css';
 
 export default function MainPage() {
+  const navigate = useNavigate();
+
   const handleStart = () => {
-    alert('redirect');
+    navigate('/locations');
   };
 
   return (
