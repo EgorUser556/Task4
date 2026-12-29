@@ -5,12 +5,13 @@
   --color-text-muted: #5f6b5f;
   --color-border: #1a1a1a;
   --color-border-light: #dcdcdc;
+  --color-input-bg: #ebebeb;
+  --color-placeholder: #6b6b6b;
 
   --color-primary: #68d017;
   --color-primary-hover: #58c212;
   --color-on-primary: #14210a;
   --color-primary-dark: #2f7a06;
-  --color-on-primary-dark: #ffffff;
 
   --color-danger: #c62828;
   --color-success: #2f7a06;
@@ -33,8 +34,12 @@
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background: var(--color-surface);
   font-family: system-ui, sans-serif;
+}
+
+body:has([data-page='home']) {
+  background: var(--color-bg);
 }
 
 .container {

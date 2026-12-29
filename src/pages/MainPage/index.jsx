@@ -12,7 +12,7 @@ export default function MainPage() {
 
   return (
     <>
-      <section className={`container ${styles.hero}`}>
+      <section className={`container ${styles.hero}`} data-page="home">
         <h1 className={styles.title}>
           Rent your own field, invest in farming, <br />
           and grow your own vegetables

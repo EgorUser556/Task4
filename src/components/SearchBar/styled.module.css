@@ -1,0 +1,65 @@
+.form {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+  width: 100%;
+  max-width: 530px;
+  padding: var(--size-4) var(--size-4) var(--size-4) var(--size-12);
+  border-radius: var(--size-8);
+  background: var(--color-input-bg);
+  box-sizing: border-box;
+}
+
+.form:focus-within {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--size-8) 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.input::placeholder {
+  color: var(--color-placeholder);
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.button {
+  flex-shrink: 0;
+  padding: var(--size-8) var(--size-24);
+  border: 0;
+  border-radius: var(--size-4);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background: var(--color-primary-hover);
+}
+
+@media (min-width: 596px) {
+  .button {
+    padding: var(--size-8) var(--size-40);
+  }
+}
