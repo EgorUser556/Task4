@@ -5,9 +5,11 @@ import cartIcon from '../../assets/icons/shopping_bag.svg';
 import burgerIcon from '../../assets/icons/burger_menu.svg';
 import crossIcon from '../../assets/icons/cross.svg';
 import useBurgerMenu from '../../hooks/useBurgerMenu';
+import useActiveNav from '../../hooks/useActiveNav';
 
 export default function Header() {
   const { isOpen, toggle, close, menuRef } = useBurgerMenu();
+  const isNavActive = useActiveNav();
 
   return (
     <header className={styles.header}>
@@ -34,14 +36,14 @@ export default function Header() {
             className={`${styles.nav} ${isOpen ? styles.navOpen : ''}`}
           >
             <ul className={styles.list}>
-              {NAV_LINKS.map(({ to, label }) => (
+              {NAV_LINKS.map(({ to, label, activePaths }) => (
                 <li key={to}>
                   <NavLink
                     to={to}
                     end={to === '/'}
                     onClick={close}
                     className={({ isActive }) =>
-                      `${styles.link} ${isActive ? styles.linkActive : ''}`
+                      `${styles.link} ${isNavActive(isActive, activePaths) ? styles.linkActive : ''}`
                     }
                   >
                     {label}
