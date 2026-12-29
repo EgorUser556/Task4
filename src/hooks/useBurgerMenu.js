@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import useClickOutside from './useClickOutside';
 
 export default function useBurgerMenu() {
@@ -9,6 +9,17 @@ export default function useBurgerMenu() {
   const close = useCallback(() => setIsOpen(false), []);
 
   useClickOutside(menuRef, close, isOpen);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') close();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, close]);
 
   return { isOpen, toggle, close, menuRef };
 }

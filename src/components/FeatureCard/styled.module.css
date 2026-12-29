@@ -32,14 +32,8 @@
   line-height: 1.4;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 595px) and (max-width: 1000px) {
   .text {
     font-size: 14px;
-  }
-}
-
-@media (max-width: 595px) {
-  .text {
-    font-size: 18px;
   }
 }
