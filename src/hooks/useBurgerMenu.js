@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import useClickOutside from '../../hooks/useClickOutside';
+import useClickOutside from './useClickOutside';
 
 export default function useBurgerMenu() {
   const [isOpen, setIsOpen] = useState(false);

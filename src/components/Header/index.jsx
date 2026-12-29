@@ -4,7 +4,7 @@ import { NAV_LINKS } from './config';
 import cartIcon from '../../assets/icons/shopping_bag.svg';
 import burgerIcon from '../../assets/icons/burger_menu.svg';
 import crossIcon from '../../assets/icons/cross.svg';
-import useBurgerMenu from './useBurgerMenu';
+import useBurgerMenu from '../../hooks/useBurgerMenu';
 
 export default function Header() {
   const { isOpen, toggle, close, menuRef } = useBurgerMenu();

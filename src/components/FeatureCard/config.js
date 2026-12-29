@@ -1,5 +1,5 @@
 import vegetableGrow from '../../assets/images/vegetable_grow.jpg';
-import farmland from '../../assets/images/60 sqm 30 sqm.jpg';
+import farmland from '../../assets/images/farmland-60-30.jpg';
 import pieceOfLand from '../../assets/images/piece of a land.jpg';
 
 export const FEATURE_CARDS = [
