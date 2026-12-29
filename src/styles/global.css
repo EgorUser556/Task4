@@ -1,4 +1,51 @@
+:root {
+  --color-bg: #f0fee2;
+  --color-surface: #ffffff;
+  --color-text: #2b3033;
+  --color-text-muted: #5f6b5f;
+  --color-border: #1a1a1a;
+  --color-border-light: #dcdcdc;
+
+  --color-primary: #68d017;
+  --color-primary-hover: #58c212;
+  --color-on-primary: #14210a;
+  --color-primary-dark: #2f7a06;
+  --color-on-primary-dark: #ffffff;
+
+  --color-danger: #c62828;
+  --color-success: #2f7a06;
+
+  --font-heading: 'DM Serif Text', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  --size-4: 4px;
+  --size-8: 8px;
+  --size-12: 12px;
+  --size-16: 16px;
+  --size-20: 20px;
+  --size-24: 24px;
+  --size-28: 28px;
+  --size-32: 32px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --shadow-card: 0 1px 4px rgb(0 0 0 / 0.12);
+}
+
 body {
-    margin: 0;
-    font-family: system-ui, sans-serif;
+  margin: 0;
+  background: var(--color-bg);
+  font-family: system-ui, sans-serif;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--size-20);
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--size-40);
+  }
 }
