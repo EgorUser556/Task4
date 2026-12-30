@@ -1,9 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { DEFAULT_FILTERS } from '../../components/FilterDropdown/config';
 
 const initialState = {
   search: '',
   sort: 'all',
-  filters: [],
+  filters: DEFAULT_FILTERS,
   page: 1,
   limit: 10,
 };

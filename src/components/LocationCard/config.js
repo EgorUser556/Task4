@@ -2,7 +2,6 @@ import vegetableGrow from '../../assets/images/vegetable-grow.jpg';
 import farmland from '../../assets/images/farmland-60-30.jpg';
 import pieceOfLand from '../../assets/images/piece-of-a-land.jpg';
 
-// replace with RTK Query data
 export const LOCATIONS = [
   { id: 1, title: 'Green Acres Ranch', country: 'Germany', image: farmland },
   {

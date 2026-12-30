@@ -1,23 +1,15 @@
-const SORT_PARAMS = {
-  all: {},
-  'price-asc': { sortBy: 'guidePrice', order: 'asc' },
-  'price-desc': { sortBy: 'guidePrice', order: 'desc' },
-  'name-asc': { sortBy: 'name', order: 'asc' },
-  rating: { sortBy: 'rating', order: 'desc' },
+import { SORT_OPTIONS } from '../components/SortSelect/config';
+
+export const mapSortToParams = (sort) => {
+  const option = SORT_OPTIONS.find(({ value }) => value === sort);
+  if (!option?.sortBy) return {};
+  return { sortBy: option.sortBy, order: option.order };
 };
 
-const FILTER_PARAMS = {
-  germany: { country: 'Germany' },
-  poland: { country: 'Poland' },
-  netherlands: { country: 'Netherlands' },
-  'size-30': { size: 30 },
-  'size-60': { size: 60 },
-};
-
-export const mapSortToParams = (sort) => SORT_PARAMS[sort] ?? {};
-
+// Send only active filters: a non-empty country and checked flags
 export const mapFiltersToParams = (filters) =>
-  filters.reduce(
-    (params, filter) => ({ ...params, ...FILTER_PARAMS[filter] }),
-    {},
+  Object.fromEntries(
+    Object.entries(filters).filter(
+      ([, value]) => value !== '' && value !== false,
+    ),
   );

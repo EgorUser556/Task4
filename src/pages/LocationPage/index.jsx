@@ -3,7 +3,10 @@ import SearchBar from '../../components/SearchBar';
 import SortSelect from '../../components/SortSelect';
 import FilterDropdown from '../../components/FilterDropdown';
 import LocationCard from '../../components/LocationCard';
-import { FILTER_OPTIONS } from '../../components/FilterDropdown/config';
+import {
+  DEFAULT_FILTERS,
+  FILTER_GROUPS,
+} from '../../components/FilterDropdown/config';
 import { SORT_OPTIONS } from '../../components/SortSelect/config';
 import { LOCATIONS } from '../../components/LocationCard/config';
 import styles from './styled.module.css';
@@ -11,7 +14,7 @@ import styles from './styled.module.css';
 export default function LocationPage() {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState(SORT_OPTIONS[0].value);
-  const [filters, setFilters] = useState([]);
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
 
   const handleSearch = () => {
     alert('Search results for location page');
@@ -39,8 +42,8 @@ export default function LocationPage() {
               onChange={setSort}
             />
             <FilterDropdown
-              options={FILTER_OPTIONS}
-              selected={filters}
+              groups={FILTER_GROUPS}
+              value={filters}
               onChange={setFilters}
             />
           </div>
