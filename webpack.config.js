@@ -1,4 +1,6 @@
+require('dotenv').config();
 const path = require('path');
+const { DefinePlugin } = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
@@ -66,6 +68,9 @@ module.exports = (_, { mode }) => {
       ],
     },
     plugins: [
+      new DefinePlugin({
+        'process.env.API_URL': JSON.stringify(process.env.API_URL),
+      }),
       new HtmlWebpackPlugin({
         template: './src/index.html',
         minify: isProd,
