@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import SearchBar from '../../components/SearchBar';
 import SortSelect from '../../components/SortSelect';
 import FilterDropdown from '../../components/FilterDropdown';
@@ -8,6 +8,8 @@ import { SORT_OPTIONS } from '../../components/SortSelect/config';
 import useLocations from '../../hooks/useLocations';
 import useLocationsFilters from '../../hooks/useLocationsFilters';
 import styles from './styled.module.css';
+
+const LocationsMap = lazy(() => import('../../components/LocationsMap'));
 
 export default function LocationPage() {
   const { search, sort, filters, changeSearch, changeSort, changeFilters } =
@@ -64,7 +66,11 @@ export default function LocationPage() {
             </ul>
           )}
         </div>
-        <div className={styles.map} aria-hidden="true" />
+        <div className={styles.map}>
+          <Suspense fallback={null}>
+            <LocationsMap items={items} />
+          </Suspense>
+        </div>
       </div>
     </section>
   );
