@@ -3,22 +3,17 @@ import SearchBar from '../../components/SearchBar';
 import SortSelect from '../../components/SortSelect';
 import FilterDropdown from '../../components/FilterDropdown';
 import LocationCard from '../../components/LocationCard';
-import {
-  DEFAULT_FILTERS,
-  FILTER_GROUPS,
-} from '../../components/FilterDropdown/config';
+import { FILTER_GROUPS } from '../../components/FilterDropdown/config';
 import { SORT_OPTIONS } from '../../components/SortSelect/config';
-import { LOCATIONS } from '../../components/LocationCard/config';
+import useLocations from '../../hooks/useLocations';
+import useLocationsFilters from '../../hooks/useLocationsFilters';
 import styles from './styled.module.css';
 
 export default function LocationPage() {
-  const [query, setQuery] = useState('');
-  const [sort, setSort] = useState(SORT_OPTIONS[0].value);
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
-
-  const handleSearch = () => {
-    alert('Search results for location page');
-  };
+  const { search, sort, filters, changeSearch, changeSort, changeFilters } =
+    useLocationsFilters();
+  const { items, isLoading, isFetching, isError, isEmpty } = useLocations();
+  const [query, setQuery] = useState(search);
 
   const handleShop = () => {
     alert('redirect to location details');
@@ -30,7 +25,7 @@ export default function LocationPage() {
       <SearchBar
         value={query}
         onChange={setQuery}
-        onSubmit={handleSearch}
+        onSubmit={changeSearch}
         placeholder="Search by city, country, village places"
       />
       <div className={styles.content}>
@@ -39,26 +34,35 @@ export default function LocationPage() {
             <SortSelect
               options={SORT_OPTIONS}
               value={sort}
-              onChange={setSort}
+              onChange={changeSort}
             />
             <FilterDropdown
               groups={FILTER_GROUPS}
               value={filters}
-              onChange={setFilters}
+              onChange={changeFilters}
             />
           </div>
-          <ul className={styles.list}>
-            {LOCATIONS.map(({ id, title, country, image }) => (
-              <li key={id}>
-                <LocationCard
-                  image={image}
-                  title={title}
-                  country={country}
-                  onShop={handleShop}
-                />
-              </li>
-            ))}
-          </ul>
+          {/* TODO: replace with Loader, ErrorState and EmptyState components */}
+          {isLoading && <p>Loading...</p>}
+          {isError && <p>Something went wrong</p>}
+          {isEmpty && <p>No locations found</p>}
+          {items.length > 0 && (
+            <ul
+              className={`${styles.list} ${isFetching ? styles.listFetching : ''}`}
+              aria-busy={isFetching}
+            >
+              {items.map(({ id, name, country, image }) => (
+                <li key={id}>
+                  <LocationCard
+                    image={image}
+                    title={name}
+                    country={country}
+                    onShop={handleShop}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <div className={styles.map} aria-hidden="true" />
       </div>
