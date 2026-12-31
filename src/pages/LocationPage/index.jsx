@@ -3,6 +3,7 @@ import SearchBar from '../../components/SearchBar';
 import SortSelect from '../../components/SortSelect';
 import FilterDropdown from '../../components/FilterDropdown';
 import LocationCard from '../../components/LocationCard';
+import Loader from '../../components/Loader';
 import { FILTER_GROUPS } from '../../components/FilterDropdown/config';
 import { SORT_OPTIONS } from '../../components/SortSelect/config';
 import useLocations from '../../hooks/useLocations';
@@ -30,7 +31,9 @@ export default function LocationPage() {
         onSubmit={changeSearch}
         placeholder="Search by city, country, village places"
       />
-      <div className={styles.content}>
+      <div
+        className={`${styles.content} ${isLoading ? styles.contentLoading : ''}`}
+      >
         <div className={styles.column}>
           <div className={styles.toolbar}>
             <SortSelect
@@ -44,8 +47,7 @@ export default function LocationPage() {
               onChange={changeFilters}
             />
           </div>
-          {/* TODO: replace with Loader, ErrorState and EmptyState components */}
-          {isLoading && <p>Loading...</p>}
+          {/* TODO: replace with ErrorState and EmptyState components */}
           {isError && <p>Something went wrong</p>}
           {isEmpty && <p>No locations found</p>}
           {items.length > 0 && (
@@ -66,11 +68,18 @@ export default function LocationPage() {
             </ul>
           )}
         </div>
-        <div className={styles.map}>
-          <Suspense fallback={null}>
-            <LocationsMap items={items} />
-          </Suspense>
-        </div>
+        {isLoading && (
+          <div className={styles.loaderArea}>
+            <Loader label="Loading locations..." />
+          </div>
+        )}
+        {!isLoading && (
+          <div className={styles.map}>
+            <Suspense fallback={null}>
+              <LocationsMap items={items} />
+            </Suspense>
+          </div>
+        )}
       </div>
     </section>
   );
