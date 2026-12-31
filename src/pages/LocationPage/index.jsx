@@ -48,7 +48,7 @@ export default function LocationPage() {
     return (
       <EmptyState
         title="No locations found"
-        message="Try another city or country, or reset the filters."
+        message="Try another name or reset the filters."
         onAction={handleReset}
       />
     );
@@ -65,7 +65,7 @@ export default function LocationPage() {
         value={query}
         onChange={setQuery}
         onSubmit={changeSearch}
-        placeholder="Search by city, country, village places"
+        placeholder="Search by location name"
       />
       <div
         className={`${styles.content} ${hasStatus ? styles.contentStatus : ''}`}

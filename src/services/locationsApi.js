@@ -10,7 +10,9 @@ const buildLocationsParams = ({
 }) => {
   const params = { page, limit };
 
-  if (search) params.search = search;
+  // MockAPI ignores search when field filters are present,
+  // so search by the name field, which combines with other filters
+  if (search) params.name = search;
   if (sortBy) {
     params.sortBy = sortBy;
     params.order = order;
