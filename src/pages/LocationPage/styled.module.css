@@ -25,11 +25,11 @@
   padding-bottom: var(--size-40);
 }
 
-.contentLoading {
+.contentStatus {
   grid-template-rows: auto 1fr;
 }
 
-.loaderArea {
+.statusArea {
   display: flex;
   grid-column: 1 / -1;
   align-items: center;
