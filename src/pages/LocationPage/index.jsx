@@ -5,6 +5,7 @@ import FilterDropdown from '../../components/FilterDropdown';
 import LocationCard from '../../components/LocationCard';
 import Loader from '../../components/Loader';
 import ErrorState from '../../components/ErrorState';
+import EmptyState from '../../components/EmptyState';
 import { FILTER_GROUPS } from '../../components/FilterDropdown/config';
 import { SORT_OPTIONS } from '../../components/SortSelect/config';
 import useLocations from '../../hooks/useLocations';
@@ -14,12 +15,44 @@ import styles from './styled.module.css';
 const LocationsMap = lazy(() => import('../../components/LocationsMap'));
 
 export default function LocationPage() {
-  const { search, sort, filters, changeSearch, changeSort, changeFilters } =
-    useLocationsFilters();
+  const {
+    search,
+    sort,
+    filters,
+    changeSearch,
+    changeSort,
+    changeFilters,
+    reset,
+  } = useLocationsFilters();
   const { items, isLoading, isFetching, isError, isEmpty, refetch } =
     useLocations();
-  const hasStatus = isLoading || isError;
+  const hasStatus = isLoading || isError || isEmpty;
+
   const [query, setQuery] = useState(search);
+
+  const handleReset = () => {
+    setQuery('');
+    reset();
+  };
+
+  const renderStatus = () => {
+    if (isLoading) return <Loader label="Loading locations..." />;
+    if (isError) {
+      return (
+        <ErrorState
+          message="We couldn't load locations. Please try again."
+          onRetry={refetch}
+        />
+      );
+    }
+    return (
+      <EmptyState
+        title="No locations found"
+        message="Try another city or country, or reset the filters."
+        onAction={handleReset}
+      />
+    );
+  };
 
   const handleShop = () => {
     alert('redirect to location details');
@@ -50,8 +83,6 @@ export default function LocationPage() {
               onChange={changeFilters}
             />
           </div>
-          {/* TODO: replace with EmptyState component */}
-          {isEmpty && <p>No locations found</p>}
           {items.length > 0 && (
             <ul
               className={`${styles.list} ${isFetching ? styles.listFetching : ''}`}
@@ -70,18 +101,7 @@ export default function LocationPage() {
             </ul>
           )}
         </div>
-        {hasStatus && (
-          <div className={styles.statusArea}>
-            {isLoading ? (
-              <Loader label="Loading locations..." />
-            ) : (
-              <ErrorState
-                message="We couldn't load locations. Please try again."
-                onRetry={refetch}
-              />
-            )}
-          </div>
-        )}
+        {hasStatus && <div className={styles.statusArea}>{renderStatus()}</div>}
         {!hasStatus && (
           <div className={styles.map}>
             <Suspense fallback={null}>
