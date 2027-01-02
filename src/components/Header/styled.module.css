@@ -76,7 +76,7 @@
   height: var(--size-32);
   border-radius: 50%;
   background: var(--color-primary-dark);
-  color: var(--color-on-primary-dark);
+  color: var(--color-surface);
   font-weight: 700;
 }
 
