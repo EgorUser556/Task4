@@ -30,7 +30,10 @@ module.exports = (_, { mode }) => {
             options: {
               presets: [
                 '@babel/preset-env',
-                ['@babel/preset-react', { runtime: 'automatic' }],
+                [
+                  '@babel/preset-react',
+                  { runtime: 'automatic', development: !isProd },
+                ],
               ],
               cacheDirectory: true,
             },
